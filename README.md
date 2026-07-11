@@ -18,8 +18,7 @@ Add the gem to your Gemfile:
 gem 'ruby_llm-voyage'
 ```
 
-Then configure your API key (get one from the
-[Voyage dashboard](https://dashboard.voyageai.com/)):
+Then configure your API key in the [Voyage dashboard](https://dashboard.voyageai.com/)):
 
 ```ruby
 RubyLLM.configure do |config|
@@ -220,16 +219,13 @@ best_articles = reranking.reorder(candidates) # the 5 most relevant records
 `documents:`. Each result also carries the original `index`, a
 `relevance_score`, and (with `return_documents: true`) the document text.
 
-Rerankers score every candidate against the query, so rerank a small
-candidate set rather than the whole corpus.
+Rerankers score every candidate against the query, so rerank a small candidate set rather than the whole corpus.
 
 ## Embedding long documents with context
 
-Chunking a long document strips each chunk of its surroundings: a handbook
-chunk that reads "this does not apply during the probation period" no longer
-says which policy it belongs to. Voyage's
-[contextualized models](https://docs.voyageai.com/docs/contextualized-chunk-embeddings)
-embed each chunk with information from the rest of its document.
+Chunking a long document strips each chunk of its surroundings: a handbook chunk that reads "this does not apply during the probation period" no longer
+says which policy it belongs to. Voyage's [contextualized models](https://docs.voyageai.com/docs/contextualized-chunk-embeddings) embed each chunk with
+information from the rest of its document.
 
 Pass pre-chunked documents as nested arrays:
 
@@ -304,14 +300,11 @@ chat.with_tool(SearchKnowledgeBase)
 chat.ask('How do I set up single sign-on?')
 ```
 
-If articles are scoped per account, filter the `nearest_neighbors` query by
-the current user's permissions before returning results to the model.
+If articles are scoped per account, filter the `nearest_neighbors` query by the current user's permissions before returning results to the model.
 
 ## Batch workflows with the Files API
 
-Voyage's asynchronous
-[batch workflows](https://docs.voyageai.com/docs/batch-inference) exchange
-JSONL files. This gem covers the full file lifecycle:
+Voyage's asynchronous [batch workflows](https://docs.voyageai.com/docs/batch-inference) exchange JSONL files. This gem covers the full file lifecycle:
 
 ```ruby
 uploaded = RubyLLM::Voyage.upload_file('requests.jsonl')
@@ -323,11 +316,9 @@ RubyLLM::Voyage.file_content(uploaded.id)    # raw JSONL back out
 RubyLLM::Voyage.delete_files([uploaded.id])
 ```
 
-`find_file` and `download_file` are aliases of `retrieve_file` and
-`file_content`, matching RubyLLM's own file-method naming.
+`find_file` and `download_file` are aliases of `retrieve_file` and `file_content`, matching RubyLLM's own file-method naming.
 
-Downloads follow Voyage's redirect to a signed storage URL without forwarding
-your API key, and refuse non-HTTPS redirects.
+Downloads follow Voyage's redirect to a signed storage URL without forwarding your API key, and refuse non-HTTPS redirects.
 
 ## Configuration reference
 
@@ -360,24 +351,6 @@ Request-level options on `RubyLLM::Voyage.embed` (and on `embed_query` /
 | `encoding_format:` | `encoding_format` | `base64` or `nil` |
 | `provider_options:` | merged into request | Fields the gem doesn't have a keyword for yet |
 
-Strings and symbols both work for enum values. Passing `nil` explicitly
-overrides a configured default and falls back to Voyage's API default.
-Base64-encoded responses are decoded into numeric arrays automatically. For
-`binary` and `ubinary`, vectors arrive bit-packed as `dimensions / 8`
-integers — compare them with Hamming distance, not cosine. See Voyage's
-[dimensions and quantization guide](https://docs.voyageai.com/docs/flexible-dimensions-and-quantization)
-for model support and accuracy trade-offs.
-
-Requests inherit RubyLLM's timeout and retry settings
-(`request_timeout`, `max_retries`, `retry_interval`,
-`retry_backoff_factor`) — transient failures, rate limits, and server errors
-are retried automatically.
-
-Embedding inputs can be sensitive, and RubyLLM instrumentation events include
-them — see
-[SECURITY.md](https://github.com/dinsley/ruby_llm-voyage/blob/main/SECURITY.md)
-before wiring events into third-party observability tools.
-
 ## Not supported
 
 - **Multimodal embeddings** (`voyage-multimodal-3.5`) — text inputs only.
@@ -389,23 +362,7 @@ before wiring events into third-party observability tools.
   Voyage's 1,000-text limit must be batched by the caller, as in the
   backfill example above.
 
-New Voyage request fields usually work before the gem names them: pass them
-through `provider_options:`. For anything else, open an
-[issue](https://github.com/dinsley/ruby_llm-voyage/issues).
-
-## Voyage documentation
-
-- [Introduction](https://docs.voyageai.com/docs/introduction) and
-  [quickstart tutorial](https://docs.voyageai.com/docs/quickstart-tutorial)
-- [Text embeddings](https://docs.voyageai.com/docs/embeddings)
-- [Contextualized chunk embeddings](https://docs.voyageai.com/docs/contextualized-chunk-embeddings)
-- [Rerankers](https://docs.voyageai.com/docs/reranker)
-- [Flexible dimensions and quantization](https://docs.voyageai.com/docs/flexible-dimensions-and-quantization)
-- [Batch inference](https://docs.voyageai.com/docs/batch-inference)
-- [Tokenization](https://docs.voyageai.com/docs/tokenization)
-- [Pricing](https://docs.voyageai.com/docs/pricing) and
-  [rate limits](https://docs.voyageai.com/docs/rate-limits)
-- [API reference](https://docs.voyageai.com/reference/embeddings-api)
+New Voyage request fields usually work before the gem names them: pass them through `provider_options:`. For anything else, open an [issue](https://github.com/dinsley/ruby_llm-voyage/issues).
 
 ## Development
 
