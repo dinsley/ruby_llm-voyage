@@ -8,7 +8,7 @@ gemspec
 gem 'irb'
 gem 'minitest', '~> 5.0'
 gem 'rake', '~> 13.0'
-gem 'rdoc', '~> 6.0'
+gem 'rdoc', '~> 7.2'
 gem 'rubocop', '~> 1.75', require: false
 gem 'rubocop-minitest', require: false
 gem 'rubocop-performance', require: false
