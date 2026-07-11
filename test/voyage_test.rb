@@ -172,7 +172,7 @@ class VoyageTest < Minitest::Test
       'binary' => [[-1, 1].pack('c*'), [-1, 1]],
       'ubinary' => [[0, 255].pack('C*'), [0, 255]]
     }.each do |dtype, (bytes, expected)|
-      response = Response.new(body: { 'data' => [{ 'embedding' => [bytes].pack('m0') }] })
+      response = Response.new({ 'data' => [{ 'embedding' => [bytes].pack('m0') }] })
       result = provider.parse_embedding_response(response, model: 'voyage-4', text: 'Ruby', output_dtype: dtype)
 
       assert_equal expected, result.vectors
