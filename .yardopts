@@ -1,0 +1,5 @@
+--markup markdown
+--readme README.md
+--title ruby_llm-voyage API Documentation
+--protected
+lib/**/*.rb

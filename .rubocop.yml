@@ -1,0 +1,42 @@
+plugins:
+  - rubocop-minitest
+  - rubocop-performance
+  - rubocop-rake
+
+AllCops:
+  NewCops: enable
+  SuggestExtensions: false
+  TargetRubyVersion: 3.1
+
+Naming/FileName:
+  Exclude:
+    - lib/ruby_llm-voyage.rb
+
+Metrics/MethodLength:
+  Max: 30
+  Exclude:
+    - test/**/*
+
+Metrics/ParameterLists:
+  Max: 11
+
+Metrics/AbcSize:
+  Max: 26
+  Exclude:
+    - test/**/*
+
+Metrics/CyclomaticComplexity:
+  Max: 8
+
+Metrics/ClassLength:
+  Exclude:
+    - test/**/*
+
+# The RubyLLM::Voyage facade collects every public entry point in one module.
+Metrics/ModuleLength:
+  Max: 120
+
+# HTTP contract tests assert several facets of one stubbed response;
+# splitting them would duplicate the stub per assertion.
+Minitest/MultipleAssertions:
+  Max: 8

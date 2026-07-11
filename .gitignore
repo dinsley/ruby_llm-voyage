@@ -1,0 +1,10 @@
+/.bundle/
+/.vscode/
+/Gemfile.lock
+/coverage/
+/doc/
+/pkg/
+/.yardoc/
+/.ruby-lsp/
+.DS_Store
+*.gem
