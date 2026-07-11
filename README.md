@@ -18,7 +18,7 @@ Add the gem to your Gemfile:
 gem 'ruby_llm-voyage'
 ```
 
-Then configure your API key in the [Voyage dashboard](https://dashboard.voyageai.com/)):
+Then configure your API key (created in the [Voyage dashboard](https://dashboard.voyageai.com/)):
 
 ```ruby
 RubyLLM.configure do |config|

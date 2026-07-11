@@ -6,7 +6,7 @@ Gem::Specification.new do |spec|
   spec.name = 'ruby_llm-voyage'
   spec.version = RubyLLM::Voyage::VERSION
   spec.authors = ['Daniel Insley']
-  spec.email = ['dan.insley@eventtemple.com']
+  spec.email = ['dan@insley.ca']
   spec.summary = 'Voyage retrieval APIs for RubyLLM'
   spec.description = 'A RubyLLM extension for Voyage embeddings, reranking, contextualized chunks, and files.'
   spec.homepage = 'https://github.com/dinsley/ruby_llm-voyage'
