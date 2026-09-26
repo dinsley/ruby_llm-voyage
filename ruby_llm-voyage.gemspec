@@ -34,5 +34,5 @@ Gem::Specification.new do |spec|
   spec.rdoc_options = ['--main', 'README.md', '--markup', 'markdown']
   spec.require_paths = ['lib']
 
-  spec.add_dependency 'ruby_llm', '>= 1.16', '< 2.0'
+  spec.add_dependency 'ruby_llm', '>= 1.16', '< 3.0'
 end
